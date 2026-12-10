@@ -56,7 +56,7 @@ export function Footer() {
           </a>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 lg:col-span-4">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 lg:col-span-5 lg:col-start-8">
           <Column title="On this page">
             <ul className="space-y-3 text-[1.0625rem] font-semibold">
               {SECTIONS.map((l) => (
@@ -79,15 +79,6 @@ export function Footer() {
             </ul>
           </Column>
         </nav>
-
-        <div className="md:col-span-2 lg:col-span-3">
-          <Column title="This site">
-            <p className="text-[0.9375rem] leading-relaxed text-(--l-muted)">
-              Designed and built by hand with Next.js, GSAP and a little raw WebGL. A static page: no trackers, no cookies, and the
-              motion waits until the words have arrived.
-            </p>
-          </Column>
-        </div>
       </div>
 
       {/* the closing wordmark: decorative (the name is above), letters give under the pointer */}
