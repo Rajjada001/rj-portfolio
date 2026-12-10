@@ -4,7 +4,7 @@ import { FootNameTouch } from "./FootNameTouch";
 
 const SECTIONS = [
   { href: "#experience", label: "Experience" },
-  { href: "#work", label: "Work" },
+  { href: "#work", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];

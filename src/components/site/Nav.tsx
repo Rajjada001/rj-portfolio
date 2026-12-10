@@ -6,7 +6,7 @@ export const mailto = `mailto:${contact.email}?subject=${encodeURIComponent("Rol
 
 const LINKS = [
   { href: "#experience", label: "Experience" },
-  { href: "#work", label: "Work" },
+  { href: "#work", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];
