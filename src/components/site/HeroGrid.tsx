@@ -66,6 +66,46 @@ export function HeroGrid() {
     };
   }, [ready, handle]);
 
+  // Touch screens have no hover, so the grid would sit still until tapped. There, an unseen finger
+  // drifts across it on a slow figure-of-eight, pressing a soft dent, and every few seconds lets a
+  // ripple go. A real touch takes over at once; the drift returns a few seconds after the last one.
+  // Runs only while the hero is on screen, the tab is visible and motion is allowed.
+  useEffect(() => {
+    const hero = document.getElementById("top");
+    const c = canvas.current;
+    if (!hero || !c || !ready || !running || !window.matchMedia("(hover: none)").matches) return;
+    const grid = handle.current;
+    if (!grid) return;
+    let raf = 0;
+    let quietUntil = 0;
+    let nextDrop = performance.now() + 1800;
+    const t0 = performance.now();
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      if (now < quietUntil) return;
+      const { width: w, height: h } = c.getBoundingClientRect();
+      const t = (now - t0) / 1000;
+      const x = w * (0.5 + 0.34 * Math.sin(t * 0.37));
+      const y = h * (0.42 + 0.22 * Math.sin(t * 0.74 + 1.1));
+      grid.move(x, y, true);
+      if (now > nextDrop) {
+        grid.press(w * (0.15 + Math.random() * 0.7), h * (0.2 + Math.random() * 0.5), false);
+        nextDrop = now + 2600 + Math.random() * 1600;
+      }
+    };
+    const touched = () => {
+      quietUntil = performance.now() + 4000;
+      nextDrop = quietUntil + 1200;
+    };
+    hero.addEventListener("pointerdown", touched);
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      hero.removeEventListener("pointerdown", touched);
+      grid.leave();
+    };
+  }, [ready, running, handle]);
+
   // as the hero scrolls away, the words drift up a little faster than the page
   useEffect(() => {
     if (reduced || !settled) return;

@@ -1,5 +1,6 @@
 import { contact, profile, projects } from "@/content/resume";
 import credits from "../../../public/assets/credits.json";
+import { FootNameTouch } from "./FootNameTouch";
 
 const SECTIONS = [
   { href: "#experience", label: "Experience" },
@@ -90,13 +91,14 @@ export function Footer() {
       </div>
 
       {/* the closing wordmark: decorative (the name is above), letters give under the pointer */}
-      <p aria-hidden className="l-display l-foot-name mx-auto mt-[clamp(64px,8vw,120px)] max-w-[1520px] select-none whitespace-nowrap">
+      <p id="foot-name" aria-hidden className="l-display l-foot-name mx-auto mt-[clamp(64px,8vw,120px)] max-w-[1520px] select-none whitespace-nowrap">
         {[...name].map((c, i) => (
           <span key={i} style={{ "--i": i } as React.CSSProperties}>
             {c === " " ? "\u00a0" : c}
           </span>
         ))}
       </p>
+      <FootNameTouch />
 
       <div className="relative mx-auto flex max-w-[1520px] flex-wrap items-start justify-between gap-x-8 gap-y-4 border-t border-(--l-raise) py-6 text-[0.875rem] text-(--l-muted)">
         <p>

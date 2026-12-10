@@ -381,10 +381,20 @@ p { text-wrap: pretty; }
   line-height: 0.8;
   color: var(--l-flap);
   padding-bottom: 0.04em;
+  touch-action: pan-y; /* a sideways slide runs along the letters; vertical still scrolls */
 }
 .lab .l-foot-name > span {
   display: inline-block;
   transition: transform 500ms cubic-bezier(0.34, 1.4, 0.64, 1), color 300ms ease;
+}
+/* touch screens: the letters under a finger (or the arrival wave) get the same press, via .is-down */
+@media (prefers-reduced-motion: no-preference) {
+  .lab .l-foot-name > span.is-down {
+    transform: translateY(0.08em) scaleY(0.92);
+    transform-origin: 50% 100%;
+    color: var(--l-yellow);
+    transition-duration: 120ms, 120ms;
+  }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .lab .l-foot-name > span:hover {

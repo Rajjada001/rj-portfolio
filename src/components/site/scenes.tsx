@@ -66,6 +66,12 @@ export function ExperienceScene() {
 
     mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
       gsap.utils.toArray<HTMLElement>("[data-panel]", root).forEach((panel) => {
+        // the outlined year drifts behind the role as it passes
+        gsap.fromTo(
+          panel.querySelector("[data-year]"),
+          { yPercent: 25, xPercent: 8 },
+          { yPercent: -25, xPercent: -8, ease: "none", scrollTrigger: { trigger: panel, start: "top bottom", end: "bottom top", scrub: true } },
+        );
         gsap.from(panel.querySelectorAll("[data-in]"), {
           y: 50,
           autoAlpha: 0,
