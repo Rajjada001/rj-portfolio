@@ -1,20 +1,9 @@
 "use client";
 
 import { riseHeadings, useScene } from "./motion";
-import type { Runtime } from "./runtime";
 
 // Each section's scroll scene. The sections themselves are server-rendered; these render nothing and
 // attach motion to that markup once the page has loaded and the browser is idle, one section per task.
-
-const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
-
-function countUp(panel: Element, { gsap }: Runtime) {
-  panel.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
-    const to = Number(el.dataset.count);
-    const o = { v: 0 };
-    gsap.to(o, { v: to, duration: 1.8, ease: "power3.out", onUpdate: () => (el.textContent = fmt(o.v)) });
-  });
-}
 
 /** Experience: on desktop the roles slide past while the section is pinned; on phones they stack. */
 export function ExperienceScene() {
@@ -69,8 +58,8 @@ export function ExperienceScene() {
           stagger: 0.07,
           scrollTrigger:
             k === 0
-              ? { trigger: pin, start: "top 70%", onEnter: () => countUp(panel, rt) }
-              : { containerAnimation: slide, trigger: panel, start: "left 65%", toggleActions: "play none none reverse", onEnter: () => countUp(panel, rt) },
+              ? { trigger: pin, start: "top 70%" }
+              : { containerAnimation: slide, trigger: panel, start: "left 65%", toggleActions: "play none none reverse" },
         });
       });
     });
@@ -83,7 +72,7 @@ export function ExperienceScene() {
           duration: 0.9,
           ease: "power3.out",
           stagger: 0.07,
-          scrollTrigger: { trigger: panel, start: "top 75%", onEnter: () => countUp(panel, rt) },
+          scrollTrigger: { trigger: panel, start: "top 75%" },
         });
       });
     });

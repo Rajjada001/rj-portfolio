@@ -17,7 +17,7 @@
   "width": 1920,
   "height": 1080,
   "bytes": 3031978,
-  "credit": "\"Irma 2017-09-10 GOES-16\" by NOAA National Environmental Satellite, Data, and Informatio\u2026, public domain, via Wikimedia Commons",
+  "credit": "\"Irma 2017-09-10 GOES-16\" by NOAA National Environmental Satellite, Data, and Informatio…, public domain, via Wikimedia Commons",
   "notes": [],
   "saved": "2026-12-10T02:33:30.897Z"
  },
@@ -41,37 +41,5 @@
   "credit": "\"Salmon Poke Bowl (S) with Spicy mayo sauce - Kitokito\" by Andy Li, CC0, via Wikimedia Commons",
   "notes": [],
   "saved": "2026-12-10T04:05:00.000Z"
- },
- {
-  "file": "public/assets/logos/citi.svg",
-  "media": "image",
-  "title": "Citi logo (March 2023)",
-  "creator": "Citigroup",
-  "license": "public domain",
-  "licenseCode": "pd",
-  "creditRequired": false,
-  "page": "https://commons.wikimedia.org/wiki/File:Citi_logo_March_2023.svg",
-  "via": "Wikimedia Commons",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/7/73/Citi_logo_March_2023.svg",
-  "credit": "\"Citi logo March 2023\" by Citigroup, public domain, via Wikimedia Commons",
-  "notes": [
-   "Trademark of Citigroup; shown to name a former/current employer."
-  ]
- },
- {
-  "file": "public/assets/logos/home-depot.svg",
-  "media": "image",
-  "title": "The Home Depot logo",
-  "creator": "Don Watt",
-  "license": "public domain",
-  "licenseCode": "pd",
-  "creditRequired": false,
-  "page": "https://commons.wikimedia.org/wiki/File:The_Home_Depot_logo.svg",
-  "via": "Wikimedia Commons",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/f/f6/The_Home_Depot_logo.svg",
-  "credit": "\"The Home Depot logo\" by Don Watt, public domain, via Wikimedia Commons",
-  "notes": [
-   "Trademark of The Home Depot; shown to name a former employer."
-  ]
  }
 ]

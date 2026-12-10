@@ -23,9 +23,9 @@ const display = localFont({
 const body = Public_Sans({ subsets: ["latin"], variable: "--font-lab-text", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500"], variable: "--font-jbmono", display: "swap", preload: false });
 
-const title = "Nagaraju Jada — Senior Java Engineer";
+const title = "Nagaraju Jada — Senior Software Engineer (Java, Kafka, Spring)";
 const description =
-  "Senior Java engineer in Tampa, FL. I build event-driven Kafka and Spring Boot systems that move millions of transactions a day, reactive Spring WebFlux services, and the React front ends on top.";
+  "Senior Software Engineer in Tampa, FL. I build event-driven Kafka and Spring Boot systems that move millions of transactions a day, reactive Spring WebFlux services, and the React front ends on top.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -54,14 +54,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       </head>
-      <body className="lab">
+      {/* suppressHydrationWarning: browser extensions stamp attributes on <body> before React loads */}
+      <body className="lab" suppressHydrationWarning>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-(--l-yellow) focus:px-5 focus:py-3 focus:font-bold focus:text-(--l-bg)">
           Skip to content
         </a>
         {children}
         <RevealObserver />
+        {/* structured data lives in <body>: extensions inject scripts into <head>, which made React's
+            hydration of a head <script> mismatch in development */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       </body>
     </html>
   );

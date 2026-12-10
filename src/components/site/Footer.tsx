@@ -1,6 +1,5 @@
 import { contact, profile, projects } from "@/content/resume";
 import credits from "../../../public/assets/credits.json";
-import { Portrait } from "./Portrait";
 
 const SECTIONS = [
   { href: "#experience", label: "Experience" },
@@ -42,13 +41,8 @@ export function Footer() {
 
       <div className="mx-auto grid max-w-[1520px] gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="flex items-center gap-5">
-            <Portrait kind="face" alt="" className="h-16 w-16 rounded-full object-cover ring-2 ring-(--l-yellow) ring-offset-4 ring-offset-(--l-bg)" />
-            <div>
-              <p className="l-display text-[2.25rem]">{profile.name}</p>
-              <p className="mt-1 text-[0.9375rem] text-(--l-muted)">{profile.role}</p>
-            </div>
-          </div>
+          <p className="l-display text-[2.25rem]">{profile.name}</p>
+          <p className="mt-1 text-[0.9375rem] text-(--l-muted)">{profile.role}</p>
           <p className="mt-8 flex items-center gap-3 text-[0.9375rem] font-semibold">
             <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-(--l-green)" />
             {profile.status} · {profile.location}
@@ -120,7 +114,6 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <p className="mt-2">Company logos are trademarks of their owners, shown to name past and present employers.</p>
         </details>
         <a className="font-semibold text-(--l-text) hover:text-(--l-yellow)" href="#top">
           Back to top ↑

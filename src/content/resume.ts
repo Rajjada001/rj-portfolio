@@ -42,7 +42,7 @@ export type Contact = { email: string; linkedin: string; github: string };
 export const profile = {
   name: "Nagaraju Jada",
   shortName: "Nagaraju",
-  role: "Senior Software Engineer · Java Full Stack",
+  role: "Senior Software Engineer",
   location: "Tampa, FL",
   status: "Open to senior backend & full-stack roles",
   headline: "Hi, I'm Nagaraju. I build software that scales.",
@@ -52,7 +52,7 @@ export const profile = {
   about:
     "Six years designing, shipping and supporting high-volume systems for banking, retail and education. I own services end to end, from API design to deployment, monitoring and root cause analysis, and I mentor the engineers around me.",
   // AVIF first, WebP fallback; the original PNG stays only as the social/schema image
-  photo: { cut: "/images/nagaraju-cut", face: "/images/nagaraju-160", alt: "Portrait of Nagaraju Jada" },
+  photo: { cut: "/images/nagaraju-cut", alt: "Portrait of Nagaraju Jada" },
 };
 
 export const contact: Contact = {
@@ -151,13 +151,24 @@ export const skillGroups: SkillGroup[] = [
   { name: "Front end", skills: ["React", "TypeScript", "Angular"] },
 ];
 
+// Where each project stands, and where it can be seen. Edit here, not in the markup. Only links that
+// exist are rendered. Never claim "live" for something that isn't.
+export type ProjectLinks = { site?: string; repo?: string; demo?: string; writeup?: string };
+export const projectStatus: Record<ProjectId, { status: string; links: ProjectLinks }> = {
+  platewiz: { status: "Live on Google Play", links: { site: "https://platewiz.app" } },
+  // TODO(Nagaraju): confirm the status; add `repo` only if you decide to show repo links
+  // (the site's rule so far has been: no project repo links).
+  stormwatch: { status: "In progress", links: {} },
+  cdc: { status: "In progress", links: {} },
+};
+
 // Section copy: headings and the one line under each.
 export const copy = {
   hero: {
-    eyebrow: ["Senior software engineer", "Java and the systems around it"],
+    eyebrow: ["Senior Software Engineer", "Java and the systems around it"],
     headline: ["More than just", "making ", "it work."],
     primary: "Email me about a role",
-    secondary: "View systems architecture",
+    secondary: "See the projects",
     // the grid under the hero is the point: it takes the hit and settles back
     hint: { pointer: "Press on the grid, then let go.", touch: "Tap the grid.", why: "It takes the hit and settles back, the way a system should." },
   },

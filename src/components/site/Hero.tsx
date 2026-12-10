@@ -51,9 +51,10 @@ export function Hero() {
         </div>
        </div>
 
-        {/* desktops only: the cut-out stands on the grid, its jacket dissolving into the dark */}
-        <figure data-load style={d(340)} className="l-cut relative hidden w-[clamp(250px,23vw,340px)] self-end lg:block">
-          <Portrait kind="cut" eager className="relative w-full" />
+        {/* desktops only: the cut-out spans the text beside it, top of the eyebrow to the foot of the
+            buttons, its jacket dissolving into the dark */}
+        <figure data-load style={d(340)} className="l-cut relative hidden w-[clamp(250px,23vw,340px)] self-stretch lg:block">
+          <Portrait eager className="absolute inset-0 h-full w-full object-cover object-top" />
         </figure>
       </div>
 

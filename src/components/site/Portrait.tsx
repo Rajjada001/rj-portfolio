@@ -4,19 +4,21 @@ import { profile } from "@/content/resume";
 const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 /**
- * The portrait, as AVIF with a WebP fallback, at the size it is shown. Server-rendered.
- * `cut` is the hero's cut-out (background removed); it is served only to desktop widths, so phones
- * never download it. `face` is the round crop used in the footer.
+ * The hero's portrait cut-out (background removed), as AVIF with a WebP fallback, at 600 and 940px
+ * wide: it shows at about 460px, so 1x screens take the smaller file and 2x screens the larger.
+ * Server-rendered. Served only to desktop widths, so phones never download it.
+ * Source: assets-src/nagaraju-cut.png (940x1056).
  */
-export function Portrait({ kind, className, alt = profile.photo.alt, eager }: { kind: "cut" | "face"; className?: string; alt?: string; eager?: boolean }) {
-  const base = profile.photo[kind];
-  const [w, h] = kind === "cut" ? [350, 393] : [160, 160];
-  const media = kind === "cut" ? "(min-width: 1024px)" : undefined;
+export function Portrait({ className, alt = profile.photo.alt, eager }: { className?: string; alt?: string; eager?: boolean }) {
+  const base = profile.photo.cut;
+  const media = "(min-width: 1024px)";
+  const set = (ext: string) => `${base}-600.${ext} 600w, ${base}-940.${ext} 940w`;
+  const sizes = "min(460px, 34vw)";
   return (
     <picture className="contents">
-      <source media={media} srcSet={`${base}.avif`} type="image/avif" />
-      <source media={media} srcSet={`${base}.webp`} type="image/webp" />
-      <img src={media ? BLANK : `${base}.webp`} alt={alt} width={w} height={h} loading={eager ? "eager" : "lazy"} decoding="async" className={className} />
+      <source media={media} srcSet={set("avif")} sizes={sizes} type="image/avif" />
+      <source media={media} srcSet={set("webp")} sizes={sizes} type="image/webp" />
+      <img src={BLANK} alt={alt} width={940} height={1056} loading={eager ? "eager" : "lazy"} decoding="async" className={className} />
     </picture>
   );
 }

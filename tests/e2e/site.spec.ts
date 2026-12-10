@@ -38,31 +38,27 @@ test.describe("shell & contact reachability", () => {
     // desktops get the cut-out portrait; narrow screens get none (and download none)
     const img = page.locator("#top img");
     const wide = (page.viewportSize()?.width ?? 0) >= 1024;
-    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(wide ? 350 : 1);
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 1)).toBe(wide);
+    if (wide) expect(await img.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(/nagaraju-cut-(600|940)\.(avif|webp)$/);
   });
 
   test("every logo and picture on the page is credited in the footer", async ({ page }) => {
     await page.goto("/");
     const footer = page.locator("footer");
-    for (const t of ["Citi logo", "The Home Depot logo", "Irma 2017-09-10 GOES-16"]) await expect(footer).toContainText(t);
+    for (const t of ["Irma 2017-09-10 GOES-16", "Salmon Poke Bowl"]) await expect(footer).toContainText(t);
   });
 });
 
 test.describe("sections", () => {
-  test("experience names each role, with the company logos", async ({ page }) => {
+  test("experience names each role, with company names as text", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#experience h3")).toHaveText(["Citi: Back End Developer", "The Home Depot: Senior Software Developer", "Vonic Edtech: Web Developer"]);
-    await expect(page.locator("#experience img[src='/assets/logos/citi.svg']")).toHaveCount(1);
-    await expect(page.locator("#experience img[src='/assets/logos/home-depot.svg']")).toHaveCount(1);
-    await expect(page.locator("#experience")).toContainText("Compliance data has no");
+    await expect(page.locator("#experience img")).toHaveCount(0);
   });
 
-  test("experience figures count up to the resume values", async ({ page }) => {
-    await page.goto("/");
-    const exp = page.locator("#experience");
-    await exp.scrollIntoViewIfNeeded();
-    for (let i = 0; i < 40; i++) await page.mouse.wheel(0, 400);
-    await expect(exp).toContainText("10,000", { timeout: 8000 });
+  test("experience figures are in the HTML at their final values", async ({ request }) => {
+    const html = await (await request.get("/")).text();
+    for (const v of ["5M+", "10,000+", "−30%", "−20%"]) expect(html.replace(/<!-- -->/g, "")).toContain(v);
   });
 
   test("skills board lists every group", async ({ page }) => {

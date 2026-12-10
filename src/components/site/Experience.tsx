@@ -4,17 +4,15 @@ import { ExperienceScene } from "./scenes";
 type Stat = { to: number; prefix?: string; suffix: string; label: string };
 
 // What each role proved, in numbers from the résumé, plus how it is drawn here.
-const EXTRA: Record<string, { year: string; logo?: { src: string; h: number }; stats: Stat[]; current?: boolean; tone: string }> = {
+const EXTRA: Record<string, { year: string; stats: Stat[]; current?: boolean; tone: string }> = {
   Citi: {
     year: "2025",
     current: true,
-    logo: { src: "/assets/logos/citi.svg", h: 64 },
     stats: [{ to: 5, suffix: "M+", label: "transactions a day through Kafka" }],
     tone: "#101113",
   },
   "The Home Depot": {
     year: "2023",
-    logo: { src: "/assets/logos/home-depot.svg", h: 104 },
     stats: [
       { to: 30, prefix: "−", suffix: "%", label: "service downtime" },
       { to: 20, prefix: "−", suffix: "%", label: "API response time" },
@@ -53,14 +51,7 @@ function Panel({ i }: { i: number }) {
       <div className="relative mx-auto grid w-full max-w-[1520px] grid-cols-12 gap-x-6 gap-y-12 px-[clamp(20px,4vw,64px)] py-28">
         <div className="col-span-12 lg:col-span-6">
           <div data-in className="flex items-center gap-4">
-            <span className="flex h-[132px] w-[248px] items-center justify-center rounded-[20px] bg-white">
-              {x.logo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={x.logo.src} alt={r.company} style={{ height: x.logo.h }} className="w-auto" loading="lazy" />
-              ) : (
-                <span className="text-[2.4rem] font-extrabold tracking-[-0.04em] text-[#101113]">Vonic</span>
-              )}
-            </span>
+            <span className="text-[2rem] font-bold tracking-[-0.02em]">{r.company}</span>
             {x.current && (
               <span className="inline-flex items-center gap-2 rounded-full bg-(--l-flap) px-4 py-2 text-[0.875rem] font-semibold text-(--l-green)">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-(--l-green)" aria-hidden />
@@ -90,7 +81,7 @@ function Panel({ i }: { i: number }) {
             <div key={s.label} data-in>
               <p className="l-display l-num text-[clamp(5rem,11vw,11rem)] text-(--l-yellow)">
                 {s.prefix}
-                <span data-count={s.to}>{fmt(s.to)}</span>
+                {fmt(s.to)}
                 {s.suffix}
               </p>
               <p className="mt-2 text-[1.0625rem] font-semibold">{s.label}</p>

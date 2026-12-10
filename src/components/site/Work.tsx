@@ -1,4 +1,4 @@
-import { contact, copy, projects, type Project } from "@/content/resume";
+import { contact, copy, projects, projectStatus, type Project } from "@/content/resume";
 import { Demo } from "./Demo";
 import { Btn } from "./Btn";
 import { WorkScene } from "./scenes";
@@ -14,6 +14,7 @@ const VISUAL: Record<Project["id"], { aspect: string }> = {
 function Row({ project, i }: { project: Project; i: number }) {
   const flip = i % 2 === 1;
   const v = VISUAL[project.id];
+  const st = projectStatus[project.id];
   return (
     <article data-row aria-labelledby={`${project.id}-h`} className="grid items-center gap-x-6 gap-y-10 lg:grid-cols-12">
       <div className={`lg:col-span-8 ${flip ? "lg:order-2" : ""}`}>
@@ -24,9 +25,15 @@ function Row({ project, i }: { project: Project; i: number }) {
       <div className={`lg:col-span-4 ${flip ? "lg:order-1" : ""}`}>
         <p data-in className="flex items-baseline gap-3">
           <span className="l-display l-num text-[3rem] text-(--l-yellow)">0{i + 1}</span>
-          <span className="l-label inline-flex items-center gap-2">
-            {project.href && <span aria-hidden className="h-2 w-2 rounded-full bg-(--l-green)" />}
-            {project.kind}
+          <span className="inline-flex items-center gap-2 font-mono text-[0.8125rem] text-(--l-muted)">
+            {st.status.startsWith("Live") && <span aria-hidden className="h-2 w-2 rounded-full bg-(--l-green)" />}
+            {st.status}
+            {st.links.repo && (
+              <>
+                {" · Repo: "}
+                <a className="underline underline-offset-2" href={st.links.repo} target="_blank" rel="noopener noreferrer">{st.links.repo.replace(/^https?:\/\//, "")}</a>
+              </>
+            )}
           </span>
         </p>
         <h3 id={`${project.id}-h`} data-in className="l-display mt-3 text-[clamp(2.75rem,4.6vw,4.5rem)]">
@@ -41,9 +48,9 @@ function Row({ project, i }: { project: Project; i: number }) {
             </li>
           ))}
         </ul>
-        {project.href && (
+        {st.links.site && (
           <div data-in className="mt-8">
-            <Btn href={project.href} external cursor="Open">See PlateWiz</Btn>
+            <Btn href={st.links.site} external cursor="Open">{`See ${project.name}`}</Btn>
           </div>
         )}
       </div>
