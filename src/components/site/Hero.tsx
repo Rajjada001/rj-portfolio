@@ -7,6 +7,10 @@ import { Portrait } from "./Portrait";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 const h = copy.hero;
+// the duotone's colour layers are cut to the photo's own outline: the same files the <img> loads, at
+// the same density, so they come from the cache
+const cut = profile.photo.cut;
+const duoMask = { "--duo-mask": `image-set(url("${cut}-600.avif") 1x, url("${cut}-940.avif") 2x)` } as CSSProperties;
 
 // Server-rendered: every word here paints with the HTML, the headline's lines rise in CSS from the
 // first paint, and the grid behind is drawn in CSS too. Only the grid's give (HeroGrid) runs in the browser.
@@ -54,7 +58,10 @@ export function Hero() {
         {/* desktops only: the cut-out spans the text beside it, top of the eyebrow to the foot of the
             buttons, its jacket dissolving into the dark */}
         <figure data-load style={d(340)} className="l-cut relative hidden w-[clamp(250px,23vw,340px)] self-stretch lg:block">
-          <Portrait eager className="absolute inset-0 h-full w-full object-cover object-top" />
+          {/* the duotone (ink shadows, paper highlights) is CSS only: see .l-duo in globals.css */}
+          <div className="l-duo absolute inset-0" style={duoMask}>
+            <Portrait eager className="absolute inset-0 h-full w-full object-cover object-top" />
+          </div>
         </figure>
       </div>
 

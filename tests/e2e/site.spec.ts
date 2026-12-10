@@ -151,7 +151,13 @@ test.describe("reduced motion & keyboard", () => {
 
   test("mobile menu: opens, traps focus, closes on Escape, links scroll to their section", async ({ page }) => {
     const wide = (page.viewportSize()?.width ?? 0) >= 1024;
-    test.skip(wide, "the menu exists below the lg breakpoint only");
+    if (wide) {
+      // desktops keep the inline navigation; the menu icon must not show
+      await page.goto("/");
+      await expect(page.getByRole("button", { name: "Open menu" })).toBeHidden();
+      await expect(page.locator("#site-nav nav[aria-label=Sections]")).toBeVisible();
+      return;
+    }
     await page.goto("/");
     await page.waitForLoadState("load");
     const open = page.getByRole("button", { name: "Open menu" });

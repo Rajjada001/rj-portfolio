@@ -349,12 +349,33 @@ p { text-wrap: pretty; }
   content: ""; position: absolute; inset: -10% -25% 20%; pointer-events: none;
   background: radial-gradient(closest-side, rgb(247 201 72 / 0.16), rgb(247 201 72 / 0.05) 55%, transparent);
 }
-.lab .l-cut img {
-  /* the photo was cropped through both shoulders: fade the sides as well as the foot */
+.lab .l-cut .l-duo {
+  /* the photo was cropped through both shoulders: fade the sides as well as the foot (photo and duotone together) */
   -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%), linear-gradient(to right, transparent, #000 12%, #000 86%, transparent);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to bottom, #000 62%, transparent 98%), linear-gradient(to right, transparent, #000 12%, #000 86%, transparent);
   mask-composite: intersect;
+  isolation: isolate;
+}
+
+/* The duotone, in CSS only: the photo goes grey, then two colour layers blend over it. Multiplying by
+   paper (#f2efe6) turns the highlights paper; lightening with ink (#101113) lifts the blacks to ink.
+   Both layers are masked by the photo itself, so the cut-out's empty surround stays empty. If the mask
+   image can't load, the layers are masked away entirely and a plain grey portrait remains. */
+.lab .l-cut .l-duo img { filter: grayscale(1) contrast(1.06); }
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  .lab .l-cut .l-duo::before,
+  .lab .l-cut .l-duo::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    /* the photo's outline, three times over and intersected: alpha cubed, so the colour layers thin out
+       faster than the photo at its soft edges */
+    -webkit-mask: var(--duo-mask) top center / cover no-repeat, var(--duo-mask) top center / cover no-repeat, var(--duo-mask) top center / cover no-repeat;
+    -webkit-mask-composite: source-in;
+    mask: var(--duo-mask) top center / cover no-repeat, var(--duo-mask) top center / cover no-repeat, var(--duo-mask) top center / cover no-repeat;
+    mask-composite: intersect;
+  }
+  .lab .l-cut .l-duo::before { background: #f2efe6; mix-blend-mode: multiply; }
+  .lab .l-cut .l-duo::after { background: #101113; mix-blend-mode: lighten; }
 }
 
 /* The footer: the hero's blueprint returns, rising from the bottom of the page. */
@@ -408,6 +429,8 @@ p { text-wrap: pretty; }
 /* The mobile menu's icon: the buttons' yellow disc, a ping ring like the status dot, and three bars
    that keep moving like a live event-rate meter. Open (.is-x), the disc turns and two bars cross. */
 .l-burger { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; -webkit-tap-highlight-color: transparent; }
+/* phones and tablets only. This rule sits outside Tailwind's layers, so it would beat `lg:hidden`: hide it here */
+@media (min-width: 1024px) { .l-burger { display: none; } }
 .l-burger .l-burger-disc {
   position: relative; display: block; width: 44px; height: 44px; border-radius: 999px;
   background: var(--l-yellow, #f7c948); color: #101113;
