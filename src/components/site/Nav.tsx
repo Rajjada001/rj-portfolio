@@ -1,5 +1,6 @@
 import { contact } from "@/content/resume";
 import { Magnetic } from "./motion";
+import { MobileMenu } from "./MobileMenu";
 
 export const mailto = `mailto:${contact.email}?subject=${encodeURIComponent("Role at ")}`;
 
@@ -17,7 +18,7 @@ export function Nav() {
         <a href="#top" className="l-mark l-display text-[1.75rem] tracking-[0.01em]" data-cursor="Top">
           <span>Nagaraju Jada</span>
         </a>
-        <nav aria-label="Sections" className="hidden md:block">
+        <nav aria-label="Sections" className="hidden lg:block">
           <ul className="flex gap-9 text-[0.9375rem] font-semibold">
             {LINKS.map((l) => (
               <li key={l.href}>
@@ -28,6 +29,10 @@ export function Nav() {
             ))}
           </ul>
         </nav>
+        <div className="flex items-center gap-2">
+        <MobileMenu links={LINKS} mailto={mailto} />
+        {/* phones and tablets reach email through the menu instead */}
+        <span className="hidden lg:block">
         <Magnetic>
           <a
             href={mailto}
@@ -37,6 +42,8 @@ export function Nav() {
             Email me
           </a>
         </Magnetic>
+        </span>
+        </div>
       </div>
     </header>
   );

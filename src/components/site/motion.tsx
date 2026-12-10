@@ -84,6 +84,11 @@ import { useReduced } from "@/lib/hooks";
  * It starts once the page is idle; until then the browser's own scrolling serves, which nobody notices
  * in the first second of a visit.
  */
+type LenisLike = { stop(): void; start(): void; scrollTo(target: HTMLElement | number, opts?: { offset?: number; immediate?: boolean }): void };
+let current: LenisLike | null = null;
+/** The running Lenis instance, or null before the page is idle, with reduced motion, or once torn down. */
+export const getLenis = () => current;
+
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const reduced = useReduced();
   const live = useAfterLoad(0);
@@ -94,11 +99,13 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     loadRuntime().then(({ gsap, ScrollTrigger, Lenis }) => {
       if (gone) return;
       const lenis = new Lenis({ autoRaf: false, lerp: 0.085, anchors: true, wheelMultiplier: 0.9 });
+      current = lenis;
       lenis.on("scroll", ScrollTrigger.update);
       const update = (t: number) => lenis.raf(t * 1000);
       gsap.ticker.add(update);
       gsap.ticker.lagSmoothing(0);
       stop = () => {
+        current = null;
         gsap.ticker.remove(update);
         lenis.destroy();
       };

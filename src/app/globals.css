@@ -404,3 +404,38 @@ p { text-wrap: pretty; }
     transition-duration: 120ms, 120ms;
   }
 }
+
+/* The mobile menu's icon: the buttons' yellow disc, a ping ring like the status dot, and three bars
+   that keep moving like a live event-rate meter. Open (.is-x), the disc turns and two bars cross. */
+.l-burger { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; -webkit-tap-highlight-color: transparent; }
+.l-burger .l-burger-disc {
+  position: relative; display: block; width: 44px; height: 44px; border-radius: 999px;
+  background: var(--l-yellow, #f7c948); color: #101113;
+  transition: transform 500ms cubic-bezier(0.7, 0, 0.2, 1), background-color 300ms ease, color 300ms ease;
+}
+.l-burger:active .l-burger-disc { transform: scale(0.94); }
+.l-burger .l-burger-disc::after {
+  content: ""; position: absolute; inset: 0; border-radius: 999px; border: 2px solid var(--l-yellow, #f7c948); opacity: 0;
+  animation: l-burger-ping 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.l-burger .l-burger-disc > span {
+  position: absolute; left: 13px; height: 2.5px; border-radius: 2px; background: currentColor; transform-origin: left center;
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), width 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+  animation: l-burger-rate 1.6s ease-in-out infinite alternate;
+}
+.l-burger .l-burger-disc > span:nth-child(1) { top: 15.5px; width: 18px; }
+.l-burger .l-burger-disc > span:nth-child(2) { top: 21px; width: 12px; animation-duration: 1.1s; }
+.l-burger .l-burger-disc > span:nth-child(3) { top: 26.5px; width: 15px; animation-duration: 1.9s; }
+.l-burger.is-x .l-burger-disc { transform: rotate(-90deg); }
+.l-burger.is-x .l-burger-disc::after { animation: none; }
+.l-burger.is-x .l-burger-disc > span { animation: none; }
+.l-burger.is-x .l-burger-disc > span:nth-child(1) { width: 19px; transform: translate(2px, -2.5px) rotate(45deg); }
+.l-burger.is-x .l-burger-disc > span:nth-child(2) { width: 0; opacity: 0; }
+.l-burger.is-x .l-burger-disc > span:nth-child(3) { width: 19px; transform: translate(2px, 2.5px) rotate(-45deg); }
+#site-nav.on-yellow .l-burger .l-burger-disc { background: #101113; color: #f7c948; }
+#site-nav.on-yellow .l-burger .l-burger-disc::after { border-color: #101113; }
+@keyframes l-burger-ping { 0% { transform: scale(1); opacity: 0.8; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes l-burger-rate { from { scale: 0.45 1; } to { scale: 1 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .l-burger .l-burger-disc::after, .l-burger .l-burger-disc > span { animation: none; }
+}

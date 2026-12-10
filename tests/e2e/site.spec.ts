@@ -5,7 +5,13 @@ test.describe("shell & contact reachability", () => {
     await page.goto("/");
     await expect(page.getByRole("link", { name: "Email me about a role" })).toBeVisible();
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.5));
-    await expect(page.getByRole("link", { name: "Email me", exact: true })).toBeVisible();
+    if ((page.viewportSize()?.width ?? 0) >= 1024) {
+      await expect(page.getByRole("link", { name: "Email me", exact: true })).toBeVisible();
+    } else {
+      // phones reach email through the menu
+      await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
+      await expect(page.locator("#mobile-menu a[href^='mailto:']")).toHaveCount(1);
+    }
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await expect(page.locator("#contact a[href^='mailto:']").first()).toBeVisible();
   });
@@ -15,7 +21,7 @@ test.describe("shell & contact reachability", () => {
     for (const id of ["top", "experience", "work", "skills", "contact"]) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
-    const hrefs = await page.locator("nav[aria-label=Sections] a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    const hrefs = await page.locator("#site-nav nav[aria-label=Sections] a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
     expect(hrefs).toEqual(["#experience", "#work", "#skills", "#contact"]);
   });
 
@@ -141,5 +147,26 @@ test.describe("reduced motion & keyboard", () => {
     const all = [...seen].join("|");
     expect(all).toContain("Email me about a role");
     expect(all).toContain("Hurricane Warning, Tampa Bay");
+  });
+
+  test("mobile menu: opens, traps focus, closes on Escape, links scroll to their section", async ({ page }) => {
+    const wide = (page.viewportSize()?.width ?? 0) >= 1024;
+    test.skip(wide, "the menu exists below the lg breakpoint only");
+    await page.goto("/");
+    await page.waitForLoadState("load");
+    const open = page.getByRole("button", { name: "Open menu" });
+    await open.click();
+    await expect(open).toHaveAttribute("aria-expanded", "true");
+    const menu = page.locator("#mobile-menu");
+    await expect(menu.getByRole("link", { name: "Experience" })).toBeFocused();
+    for (let i = 0; i < 12; i++) await page.keyboard.press("Tab");
+    expect(await page.evaluate(() => !!document.activeElement?.closest("#mobile-menu"))).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(open).toHaveAttribute("aria-expanded", "false");
+    await expect(open).toBeFocused();
+    await open.click();
+    await menu.getByRole("link", { name: "Skills" }).click();
+    await expect(open).toHaveAttribute("aria-expanded", "false");
+    await expect.poll(() => page.evaluate(() => Math.abs(document.getElementById("skills")!.getBoundingClientRect().top - 88)), { timeout: 5000 }).toBeLessThan(4);
   });
 });
